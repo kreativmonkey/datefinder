@@ -20,7 +20,9 @@ This repository is your mission. Treat it with respect.
 3.  **Verify**:
     *   Run `nix build` to ensure the environment is reproducible.
     *   Run `nix build .#test` for integration tests.
-4.  **Commit**: Use clear, concise commit messages.
+4. **Security**:
+    *   Check implementation for security problems
+5.  **Commit**: Use clear, concise commit messages.
 
 ## 🪨 Caveman Mode (Token Savings)
 
