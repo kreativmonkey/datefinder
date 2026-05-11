@@ -64,9 +64,21 @@
 .calendar-day.confirmed.user-tentative {
     background: linear-gradient(135deg, #cce5ff 50%, #fff3cd 50%);
 }
-.day-number {
+.calendar-day .day-number {
     font-weight: 700;
     font-size: 1rem;
+}
+.calendar-day .edit-icon {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    font-size: 0.8rem;
+    opacity: 0;
+    transition: opacity 0.2s;
+    color: var(--pico-muted-color);
+}
+.calendar-day:hover .edit-icon {
+    opacity: 1;
 }
 .star-indicator {
     position: absolute;
@@ -337,6 +349,9 @@
         const isConfirmed = confirmedDates.hasOwnProperty(dateStr);
         if (isConfirmed) cell.classList.add('confirmed');
         let html = `<div class="day-number">${day}</div>`;
+        if (!cell.classList.contains('past')) {
+            html += `<div class="edit-icon">✏️</div>`;
+        }
         const total = availability.length;
         if (hasStar) html += `<div class="star-indicator">⭐<span class="count">${total}</span></div>`;
         else if (total > 0) html += `<div class="count-indicator">${total}</div>`;
